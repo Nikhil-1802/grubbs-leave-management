@@ -191,3 +191,8 @@ docker compose up --build
 - Tools: GitHub Copilot coding agent for architecture, implementation, Docker setup, and README evidence structure.
 - Contributions: AI proposed and implemented the initial code, while final product behavior, runtime checks, defects, and remaining limitations must be personally verified and recorded.
 - Verification performed by the candidate/reviewer is the source of truth in the QA table.
+
+## Delivery evidence
+
+- Task board: [docs/task-board.md](docs/task-board.md)
+- Pull request: [#1 delivery PR](https://github.com/dfj432f/grubbs-leave-management/pull/1)
