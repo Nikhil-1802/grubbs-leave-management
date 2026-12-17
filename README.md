@@ -229,6 +229,8 @@ Change secrets and database credentials before using the application outside loc
 - Website: [https://grubbs-leave-web.onrender.com](https://grubbs-leave-web.onrender.com)
 - API: [https://grubbs-leave-api.onrender.com/api/](https://grubbs-leave-api.onrender.com/api/)
 
+The API root lists the available routes publicly. User data and other API resources still require a valid sign-in token.
+
 Open the website, choose the Employee or HR sign-in option, and enter the username and password provided by your HR administrator. The hosted employee account is `alex`; the HR account is `hr1`. Hosted passwords are deliberately not published in this repository. Change the initial password after your first sign-in.
 
 HR can create additional accounts from the user-management area of the HR portal. Accounts created there, along with leave requests and related records, are saved in the hosted PostgreSQL database; they are not stored only in the browser.

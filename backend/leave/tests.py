@@ -52,6 +52,25 @@ class DeploymentHealthCheckTests(SimpleTestCase):
         self.assertEqual(response.json(), {"status": "ok"})
 
 
+class ApiRootPermissionTests(SimpleTestCase):
+    def test_api_root_is_public_but_resources_still_require_authentication(self):
+        root_response = self.client.get(
+            "/api/",
+            secure=True,
+            HTTP_ACCEPT="application/json",
+        )
+
+        self.assertEqual(root_response.status_code, 200)
+        self.assertIn("leave-requests", root_response.json())
+
+        resources_response = self.client.get(
+            "/api/leave-requests/",
+            secure=True,
+            HTTP_ACCEPT="application/json",
+        )
+        self.assertEqual(resources_response.status_code, 401)
+
+
 class PasswordHelpTests(APITestCase):
     def setUp(self):
         self.employee = User.objects.create_user(

@@ -1,5 +1,6 @@
 from django.urls import path
-from rest_framework.routers import DefaultRouter
+from rest_framework.permissions import AllowAny
+from rest_framework.routers import APIRootView, DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from .views import (
@@ -17,7 +18,16 @@ from .views import (
     profile_picture,
 )
 
-router = DefaultRouter()
+
+class PublicAPIRootView(APIRootView):
+    permission_classes = (AllowAny,)
+
+
+class PublicRootRouter(DefaultRouter):
+    APIRootView = PublicAPIRootView
+
+
+router = PublicRootRouter()
 router.register("leave-requests", LeaveRequestViewSet, basename="leave-request")
 router.register("users", UserManagementViewSet, basename="user")
 router.register("password-reset-requests", PasswordResetRequestViewSet, basename="password-reset-request")
