@@ -169,14 +169,16 @@ export default function LoginPage() {
                 </button>
               )}
 
-              <div className="demo-logins">
-                <strong>Demo account</strong>
-                {portal === "employee" ? (
-                  <span>alex / Demo!Employee123</span>
-                ) : (
-                  <span>hr / Demo!Hr123</span>
-                )}
-              </div>
+              {process.env.NODE_ENV !== "production" && (
+                <div className="demo-logins">
+                  <strong>Demo account</strong>
+                  {portal === "employee" ? (
+                    <span>alex / Demo!Employee123</span>
+                  ) : (
+                    <span>hr / Demo!Hr123</span>
+                  )}
+                </div>
+              )}
             </>
           )}
         </section>
