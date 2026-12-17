@@ -224,16 +224,31 @@ Change secrets and database credentials before using the application outside loc
 
 ---
 
+## Use the hosted application
+
+- Website: [https://grubbs-leave-web.onrender.com](https://grubbs-leave-web.onrender.com)
+- API: [https://grubbs-leave-api.onrender.com/api/](https://grubbs-leave-api.onrender.com/api/)
+
+Open the website, choose the Employee or HR sign-in option, and enter the username and password provided by your HR administrator. The hosted employee account is `alex`; the HR account is `hr1`. Hosted passwords are deliberately not published in this repository. Change the initial password after your first sign-in.
+
+HR can create additional accounts from the user-management area of the HR portal. Accounts created there, along with leave requests and related records, are saved in the hosted PostgreSQL database; they are not stored only in the browser.
+
+### Where hosted data is stored
+
+The database is the Render PostgreSQL service named `grubbs-leave-db`. In the Render dashboard, open that database service to inspect its status and use its connection details. The API connects using Render's internal database URL. If external database traffic is disabled, connect through the API or enable only a narrowly scoped IP allowlist for administrative access; do not expose the database to broad IP ranges.
+
+PostgreSQL persists user accounts, roles, leave requests, HR notes, leave balances, public holidays, announcements, and password-help requests. Uploaded profile pictures are on an ephemeral filesystem and may disappear after a restart or deploy. The free PostgreSQL database is scheduled to expire on January 16, 2027; back up the data and upgrade or migrate the database before then if the application must remain available.
+
 ## Deploy a public preview on Render
 
-The root `render.yaml` defines the frontend, Django API, and PostgreSQL database. To deploy:
+The root `render.yaml` defines the frontend, Django API, and PostgreSQL database. To create another deployment:
 
 1. Push this repository and the `render.yaml` file to GitHub.
 2. In Render, create a **Blueprint** and connect the repository and branch containing the file.
 3. Enter a unique `INITIAL_HR_USERNAME` and a strong `INITIAL_HR_PASSWORD` when prompted. These create the first HR account once; they do not overwrite an existing account.
 4. Wait for the frontend and API deploys to finish. Render shows the frontend's public `onrender.com` URL in its dashboard.
 
-The deployment does not run `seed_demo`, so the published app does not contain the demo logins. The Blueprint uses Render's free plans for a preview only: free web services can sleep when idle, and the free PostgreSQL database expires after 30 days. Uploaded profile images are stored on an ephemeral filesystem and can disappear on restart or deploy. Do not use this free preview for real employee information; use paid persistent hosting and storage for production.
+The deployment does not run `seed_demo`, so the published app does not contain the local demo accounts above. Free web services can sleep when idle. Do not use a free preview for real employee information; use paid persistent hosting and storage for production.
 
 For local Docker use, Compose continues to seed the demo accounts as described above.
 
