@@ -16,7 +16,7 @@ services:
         fromService:
           type: web
           name: grubbs-leave-web
-          property: host
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
       - key: POSTGRES_DB
         fromDatabase:
           name: grubbs-leave-db
@@ -55,7 +55,7 @@ services:
         fromService:
           type: web
           name: grubbs-leave-api
-          property: host
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
 
 databases:
   - name: grubbs-leave-db
