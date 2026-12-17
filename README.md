@@ -224,6 +224,21 @@ Change secrets and database credentials before using the application outside loc
 
 ---
 
+## Deploy a public preview on Render
+
+The root `render.yaml` defines the frontend, Django API, and PostgreSQL database. To deploy:
+
+1. Push this repository and the `render.yaml` file to GitHub.
+2. In Render, create a **Blueprint** and connect the repository and branch containing the file.
+3. Enter a unique `INITIAL_HR_USERNAME` and a strong `INITIAL_HR_PASSWORD` when prompted. These create the first HR account once; they do not overwrite an existing account.
+4. Wait for the frontend and API deploys to finish. Render shows the frontend's public `onrender.com` URL in its dashboard.
+
+The deployment does not run `seed_demo`, so the published app does not contain the demo logins. The Blueprint uses Render's free plans for a preview only: free web services can sleep when idle, and the free PostgreSQL database expires after 30 days. Uploaded profile images are stored on an ephemeral filesystem and can disappear on restart or deploy. Do not use this free preview for real employee information; use paid persistent hosting and storage for production.
+
+For local Docker use, Compose continues to seed the demo accounts as described above.
+
+---
+
 ## Verification
 
 The application has been manually checked across employee and HR workflows, direct API calls, Docker startup, and PostgreSQL restart behavior.

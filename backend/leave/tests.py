@@ -1,9 +1,11 @@
 from io import BytesIO
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import override_settings
+from django.core.management import CommandError, call_command
+from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 from rest_framework.test import APITestCase
@@ -11,6 +13,43 @@ from rest_framework.test import APITestCase
 from .models import PasswordResetRequest
 
 User = get_user_model()
+
+
+class BootstrapHrTests(APITestCase):
+    def test_creates_initial_hr_once_without_overwriting_existing_password(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "INITIAL_HR_USERNAME": "first-hr",
+                "INITIAL_HR_PASSWORD": "FirstHrPassword123",
+            },
+        ):
+            call_command("bootstrap_hr")
+            call_command("bootstrap_hr")
+
+        hr = User.objects.get(username="first-hr")
+        self.assertTrue(hr.is_staff)
+        self.assertTrue(hr.check_password("FirstHrPassword123"))
+
+    def test_does_not_promote_existing_employee_to_hr(self):
+        User.objects.create_user(username="employee", password="EmployeePassword123")
+        with patch.dict(
+            "os.environ",
+            {
+                "INITIAL_HR_USERNAME": "employee",
+                "INITIAL_HR_PASSWORD": "FirstHrPassword123",
+            },
+        ):
+            with self.assertRaises(CommandError):
+                call_command("bootstrap_hr")
+
+
+class DeploymentHealthCheckTests(SimpleTestCase):
+    def test_health_check_is_public_and_returns_success(self):
+        response = self.client.get("/healthz/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"status": "ok"})
 
 
 class PasswordHelpTests(APITestCase):
