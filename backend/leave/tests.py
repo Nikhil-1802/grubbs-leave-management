@@ -53,6 +53,18 @@ class DeploymentHealthCheckTests(SimpleTestCase):
 
 
 class ApiRootPermissionTests(SimpleTestCase):
+    def test_api_root_has_a_styled_html_directory(self):
+        response = self.client.get(
+            "/api/",
+            secure=True,
+            HTTP_ACCEPT="text/html",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Everything you need to connect.")
+        self.assertContains(response, "endpoint-card")
+        self.assertContains(response, "Bearer token authentication")
+
     def test_api_root_is_public_but_resources_still_require_authentication(self):
         root_response = self.client.get(
             "/api/",

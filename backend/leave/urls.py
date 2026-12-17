@@ -1,3 +1,4 @@
+from django.shortcuts import render
 from django.urls import path
 from rest_framework.permissions import AllowAny
 from rest_framework.routers import APIRootView, DefaultRouter
@@ -21,6 +22,75 @@ from .views import (
 
 class PublicAPIRootView(APIRootView):
     permission_classes = (AllowAny,)
+
+    endpoint_details = {
+        "leave-requests": (
+            "Leave requests",
+            "Submit time off and follow request decisions.",
+            "Employees and HR",
+            "Leave management",
+        ),
+        "users": (
+            "People and accounts",
+            "Manage employee accounts, roles, and active status.",
+            "HR only",
+            "People",
+        ),
+        "password-reset-requests": (
+            "Password help",
+            "Review password-help requests and issue temporary passwords.",
+            "HR only",
+            "People",
+        ),
+        "public-holidays": (
+            "Public holidays",
+            "View and maintain the organization's holiday calendar.",
+            "Signed-in users",
+            "Configuration",
+        ),
+        "leave-policy": (
+            "Leave policy",
+            "Review and manage leave entitlement settings.",
+            "Signed-in users",
+            "Configuration",
+        ),
+        "system-settings": (
+            "System settings",
+            "Read and update application-wide settings.",
+            "HR only",
+            "Configuration",
+        ),
+        "upcoming-events": (
+            "Upcoming events",
+            "Share and maintain events visible to employees.",
+            "Signed-in users",
+            "Communication",
+        ),
+    }
+
+    def get(self, request, *args, **kwargs):
+        response = super().get(request, *args, **kwargs)
+        if request.accepted_renderer.format != "api":
+            return response
+
+        endpoints = []
+        for endpoint_id, url in response.data.items():
+            title, description, access, category = self.endpoint_details[endpoint_id]
+            endpoints.append(
+                {
+                    "title": title,
+                    "description": description,
+                    "access": access,
+                    "category": category,
+                    "url": url,
+                }
+            )
+
+        return render(
+            request,
+            "leave/api_root.html",
+            {"endpoints": endpoints},
+        )
 
 
 class PublicRootRouter(DefaultRouter):
